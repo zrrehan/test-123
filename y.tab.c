@@ -66,9 +66,6 @@
 #line 1 "syntax_analyzer.y"
 
 
-#include <bits/stdc++.h>
-#include <iostream>
-#include <fstream>
 #include"symbol_info.h"
 
 #define YYSTYPE symbol_info*
@@ -81,14 +78,14 @@ extern FILE *yyin;
 
 ofstream outlog;
 
-int line_num;
+int line_num = 1;
 void yyerror(char *s);
 
 // declare any other variables or functions needed here
 
 
 /* Line 371 of yacc.c  */
-#line 92 "y.tab.c"
+#line 89 "y.tab.c"
 
 # ifndef YY_NULL
 #  if defined __cplusplus && 201103L <= __cplusplus
@@ -161,7 +158,8 @@ extern int yydebug;
      SEMICOLON = 292,
      CONST_INT = 293,
      CONST_FLOAT = 294,
-     ID = 295
+     ID = 295,
+     LOWER_THAN_ELSE = 296
    };
 #endif
 /* Tokens.  */
@@ -203,6 +201,7 @@ extern int yydebug;
 #define CONST_INT 293
 #define CONST_FLOAT 294
 #define ID 295
+#define LOWER_THAN_ELSE 296
 
 
 
@@ -234,7 +233,7 @@ int yyparse ();
 /* Copy the second part of user declarations.  */
 
 /* Line 390 of yacc.c  */
-#line 238 "y.tab.c"
+#line 237 "y.tab.c"
 
 #ifdef short
 # undef short
@@ -457,7 +456,7 @@ union yyalloc
 #define YYLAST   173
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  41
+#define YYNTOKENS  42
 /* YYNNTS -- Number of nonterminals.  */
 #define YYNNTS  24
 /* YYNRULES -- Number of rules.  */
@@ -467,7 +466,7 @@ union yyalloc
 
 /* YYTRANSLATE(YYLEX) -- Bison symbol number corresponding to YYLEX.  */
 #define YYUNDEFTOK  2
-#define YYMAXUTOK   295
+#define YYMAXUTOK   296
 
 #define YYTRANSLATE(YYX)						\
   ((unsigned int) (YYX) <= YYMAXUTOK ? yytranslate[YYX] : YYUNDEFTOK)
@@ -504,7 +503,7 @@ static const yytype_uint8 yytranslate[] =
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
-      35,    36,    37,    38,    39,    40
+      35,    36,    37,    38,    39,    40,    41
 };
 
 #if YYDEBUG
@@ -524,39 +523,39 @@ static const yytype_uint8 yyprhs[] =
 /* YYRHS -- A `-1'-separated list of the rules' RHS.  */
 static const yytype_int8 yyrhs[] =
 {
-      42,     0,    -1,    43,    -1,    43,    44,    -1,    44,    -1,
-      48,    -1,    45,    -1,    49,    40,    29,    46,    30,    47,
-      -1,    49,    40,    29,    30,    47,    -1,    46,    35,    49,
-      40,    -1,    46,    35,    49,    -1,    49,    40,    -1,    49,
-      -1,    31,    51,    32,    -1,    31,    32,    -1,    49,    50,
+      43,     0,    -1,    44,    -1,    44,    45,    -1,    45,    -1,
+      49,    -1,    46,    -1,    50,    40,    29,    47,    30,    48,
+      -1,    50,    40,    29,    30,    48,    -1,    47,    35,    50,
+      40,    -1,    47,    35,    50,    -1,    50,    40,    -1,    50,
+      -1,    31,    52,    32,    -1,    31,    32,    -1,    50,    51,
       37,    -1,     7,    -1,     8,    -1,    15,    -1,    12,    -1,
-      50,    35,    40,    -1,    50,    35,    40,    33,    38,    34,
-      -1,    40,    -1,    40,    33,    38,    34,    -1,    52,    -1,
-      51,    52,    -1,    48,    -1,    53,    -1,    47,    -1,     5,
-      29,    53,    53,    55,    30,    52,    -1,     3,    29,    55,
-      30,    52,    -1,     3,    29,    55,    30,    52,    10,    52,
-      -1,     4,    29,    55,    30,    52,    -1,    20,    29,    40,
-      30,    37,    -1,    19,    55,    37,    -1,    37,    -1,    55,
-      37,    -1,    40,    -1,    40,    33,    55,    34,    -1,    56,
-      -1,    54,    26,    56,    -1,    57,    -1,    57,    27,    57,
-      -1,    58,    -1,    58,    25,    58,    -1,    59,    -1,    58,
-      21,    59,    -1,    60,    -1,    59,    22,    60,    -1,    21,
-      60,    -1,    28,    60,    -1,    61,    -1,    62,    -1,    54,
-      -1,    40,    29,    63,    30,    -1,    29,    55,    30,    -1,
-      38,    -1,    39,    -1,    54,    23,    -1,    54,    24,    -1,
-      64,    -1,    -1,    64,    35,    56,    -1,    56,    -1
+      51,    35,    40,    -1,    51,    35,    40,    33,    38,    34,
+      -1,    40,    -1,    40,    33,    38,    34,    -1,    53,    -1,
+      52,    53,    -1,    49,    -1,    54,    -1,    48,    -1,     5,
+      29,    54,    54,    56,    30,    53,    -1,     3,    29,    56,
+      30,    53,    -1,     3,    29,    56,    30,    53,    10,    53,
+      -1,     4,    29,    56,    30,    53,    -1,    20,    29,    40,
+      30,    37,    -1,    19,    56,    37,    -1,    37,    -1,    56,
+      37,    -1,    40,    -1,    40,    33,    56,    34,    -1,    57,
+      -1,    55,    26,    57,    -1,    58,    -1,    58,    27,    58,
+      -1,    59,    -1,    59,    25,    59,    -1,    60,    -1,    59,
+      21,    60,    -1,    61,    -1,    60,    22,    61,    -1,    21,
+      61,    -1,    28,    61,    -1,    62,    -1,    63,    -1,    55,
+      -1,    40,    29,    64,    30,    -1,    29,    56,    30,    -1,
+      38,    -1,    39,    -1,    55,    23,    -1,    55,    24,    -1,
+      65,    -1,    -1,    65,    35,    57,    -1,    57,    -1
 };
 
 /* YYRLINE[YYN] -- source line where rule number YYN was defined.  */
 static const yytype_uint16 yyrline[] =
 {
-       0,    29,    29,    38,    45,    54,    61,    70,    77,    86,
-      93,   100,   107,   116,   123,   132,   141,   148,   155,   162,
-     171,   178,   185,   192,   201,   208,   217,   224,   231,   238,
-     245,   252,   259,   266,   273,   282,   289,   298,   305,   314,
-     321,   330,   337,   346,   353,   362,   369,   378,   385,   394,
-     401,   408,   417,   426,   433,   440,   447,   454,   461,   468,
-     477,   485,   493,   500
+       0,    27,    27,    36,    43,    52,    59,    68,    75,    84,
+      91,    98,   105,   114,   121,   130,   139,   146,   153,   160,
+     169,   176,   183,   190,   199,   206,   215,   222,   229,   236,
+     243,   250,   257,   264,   271,   280,   287,   296,   303,   312,
+     319,   328,   335,   344,   351,   360,   367,   376,   383,   392,
+     399,   406,   415,   424,   431,   438,   445,   452,   459,   466,
+     475,   483,   491,   498
 };
 #endif
 
@@ -570,13 +569,13 @@ static const char *const yytname[] =
   "SWITCH", "DEFAULT", "GOTO", "RETURN", "PRINTLN", "ADDOP", "MULOP",
   "INCOP", "DECOP", "RELOP", "ASSIGNOP", "LOGICOP", "NOT", "LPAREN",
   "RPAREN", "LCURL", "RCURL", "LTHIRD", "RTHIRD", "COMMA", "COLON",
-  "SEMICOLON", "CONST_INT", "CONST_FLOAT", "ID", "$accept", "start",
-  "program", "unit", "func_definition", "param_list", "compound_statement",
-  "variable_decl", "type_specifier", "declaration_list", "statements",
-  "statement", "expression_statement", "variable", "expression",
-  "logic_expression", "rel_expression", "simple_expression", "term",
-  "unary_expression", "factor_info", "factor", "argument_list",
-  "arguments", YY_NULL
+  "SEMICOLON", "CONST_INT", "CONST_FLOAT", "ID", "LOWER_THAN_ELSE",
+  "$accept", "start", "program", "unit", "func_definition", "param_list",
+  "compound_statement", "variable_decl", "type_specifier",
+  "declaration_list", "statements", "statement", "expression_statement",
+  "variable", "expression", "logic_expression", "rel_expression",
+  "simple_expression", "term", "unary_expression", "factor_info", "factor",
+  "argument_list", "arguments", YY_NULL
 };
 #endif
 
@@ -589,20 +588,20 @@ static const yytype_uint16 yytoknum[] =
      265,   266,   267,   268,   269,   270,   271,   272,   273,   274,
      275,   276,   277,   278,   279,   280,   281,   282,   283,   284,
      285,   286,   287,   288,   289,   290,   291,   292,   293,   294,
-     295
+     295,   296
 };
 # endif
 
 /* YYR1[YYN] -- Symbol number of symbol that rule YYN derives.  */
 static const yytype_uint8 yyr1[] =
 {
-       0,    41,    42,    43,    43,    44,    44,    45,    45,    46,
-      46,    46,    46,    47,    47,    48,    49,    49,    49,    49,
-      50,    50,    50,    50,    51,    51,    52,    52,    52,    52,
-      52,    52,    52,    52,    52,    53,    53,    54,    54,    55,
-      55,    56,    56,    57,    57,    58,    58,    59,    59,    60,
-      60,    60,    61,    62,    62,    62,    62,    62,    62,    62,
-      63,    63,    64,    64
+       0,    42,    43,    44,    44,    45,    45,    46,    46,    47,
+      47,    47,    47,    48,    48,    49,    50,    50,    50,    50,
+      51,    51,    51,    51,    52,    52,    53,    53,    53,    53,
+      53,    53,    53,    53,    53,    54,    54,    55,    55,    56,
+      56,    57,    57,    58,    58,    59,    59,    60,    60,    61,
+      61,    61,    62,    63,    63,    63,    63,    63,    63,    63,
+      64,    64,    65,    65
 };
 
 /* YYR2[YYN] -- Number of symbols composing right hand side of rule YYN.  */
@@ -729,18 +728,18 @@ static const yytype_int8 yycheck[] =
    symbol of state STATE-NUM.  */
 static const yytype_uint8 yystos[] =
 {
-       0,     7,     8,    12,    15,    42,    43,    44,    45,    48,
-      49,     0,    44,    40,    50,    29,    33,    35,    37,    30,
-      46,    49,    38,    40,    31,    47,    30,    35,    40,    34,
+       0,     7,     8,    12,    15,    43,    44,    45,    46,    49,
+      50,     0,    45,    40,    51,    29,    33,    35,    37,    30,
+      47,    50,    38,    40,    31,    48,    30,    35,    40,    34,
       33,     3,     4,     5,    19,    20,    21,    28,    29,    32,
-      37,    38,    39,    40,    47,    48,    49,    51,    52,    53,
-      54,    55,    56,    57,    58,    59,    60,    61,    62,    47,
-      49,    38,    29,    29,    29,    55,    29,    54,    60,    60,
-      55,    29,    33,    40,    32,    52,    23,    24,    26,    37,
-      27,    21,    25,    22,    40,    34,    55,    55,    53,    37,
-      40,    30,    56,    63,    64,    55,    56,    57,    59,    58,
-      60,    30,    30,    53,    30,    30,    35,    34,    52,    52,
-      55,    37,    56,    10,    30,    52,    52
+      37,    38,    39,    40,    48,    49,    50,    52,    53,    54,
+      55,    56,    57,    58,    59,    60,    61,    62,    63,    48,
+      50,    38,    29,    29,    29,    56,    29,    55,    61,    61,
+      56,    29,    33,    40,    32,    53,    23,    24,    26,    37,
+      27,    21,    25,    22,    40,    34,    56,    56,    54,    37,
+      40,    30,    57,    64,    65,    56,    57,    58,    60,    59,
+      61,    30,    30,    54,    30,    30,    35,    34,    53,    53,
+      56,    37,    57,    10,    30,    53,    53
 };
 
 #define yyerrok		(yyerrstatus = 0)
@@ -1542,7 +1541,7 @@ yyreduce:
     {
         case 2:
 /* Line 1792 of yacc.c  */
-#line 30 "syntax_analyzer.y"
+#line 28 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" start : program "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()+"\n"<<endl<<endl;
@@ -1553,7 +1552,7 @@ yyreduce:
 
   case 3:
 /* Line 1792 of yacc.c  */
-#line 39 "syntax_analyzer.y"
+#line 37 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" program : program unit "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+"\n"+(yyvsp[(2) - (2)])->getnameofsymbol()<<endl<<endl;
@@ -1564,7 +1563,7 @@ yyreduce:
 
   case 4:
 /* Line 1792 of yacc.c  */
-#line 46 "syntax_analyzer.y"
+#line 44 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" program : unit "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()+"\n"<<endl<<endl;
@@ -1575,7 +1574,7 @@ yyreduce:
 
   case 5:
 /* Line 1792 of yacc.c  */
-#line 55 "syntax_analyzer.y"
+#line 53 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" unit : variable_decl "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()+"\n"<<endl<<endl;
@@ -1586,7 +1585,7 @@ yyreduce:
 
   case 6:
 /* Line 1792 of yacc.c  */
-#line 62 "syntax_analyzer.y"
+#line 60 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" unit : func_definition "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()+"\n"<<endl<<endl;
@@ -1597,7 +1596,7 @@ yyreduce:
 
   case 7:
 /* Line 1792 of yacc.c  */
-#line 71 "syntax_analyzer.y"
+#line 69 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" func_definition : type_specifier ID LPAREN param_list RPAREN compound_statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (6)])->getnameofsymbol()+" "+(yyvsp[(2) - (6)])->getnameofsymbol()+"\n"+(yyvsp[(4) - (6)])->getnameofsymbol()+"\n"+(yyvsp[(6) - (6)])->getnameofsymbol()<<endl<<endl;
@@ -1608,7 +1607,7 @@ yyreduce:
 
   case 8:
 /* Line 1792 of yacc.c  */
-#line 78 "syntax_analyzer.y"
+#line 76 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" func_definition : type_specifier ID LPAREN RPAREN compound_statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (5)])->getnameofsymbol()+" "+(yyvsp[(2) - (5)])->getnameofsymbol()+"\n"+(yyvsp[(5) - (5)])->getnameofsymbol()<<endl<<endl;
@@ -1619,7 +1618,7 @@ yyreduce:
 
   case 9:
 /* Line 1792 of yacc.c  */
-#line 87 "syntax_analyzer.y"
+#line 85 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" param_list : param_list COMMA type_specifier ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->getnameofsymbol()+","+(yyvsp[(3) - (4)])->getnameofsymbol()+" "+(yyvsp[(4) - (4)])->getnameofsymbol()<<endl<<endl;
@@ -1630,7 +1629,7 @@ yyreduce:
 
   case 10:
 /* Line 1792 of yacc.c  */
-#line 94 "syntax_analyzer.y"
+#line 92 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" param_list : param_list COMMA type_specifier "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+","+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -1641,7 +1640,7 @@ yyreduce:
 
   case 11:
 /* Line 1792 of yacc.c  */
-#line 101 "syntax_analyzer.y"
+#line 99 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" param_list : type_specifier ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+" "+(yyvsp[(2) - (2)])->getnameofsymbol()<<endl<<endl;
@@ -1652,7 +1651,7 @@ yyreduce:
 
   case 12:
 /* Line 1792 of yacc.c  */
-#line 108 "syntax_analyzer.y"
+#line 106 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" param_list : type_specifier "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1663,7 +1662,7 @@ yyreduce:
 
   case 13:
 /* Line 1792 of yacc.c  */
-#line 117 "syntax_analyzer.y"
+#line 115 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" compound_statement : LCURL statements RCURL "<<endl<<endl;
 		outlog<<"{\n"+(yyvsp[(2) - (3)])->getnameofsymbol()+"\n}"<<endl<<endl;
@@ -1674,7 +1673,7 @@ yyreduce:
 
   case 14:
 /* Line 1792 of yacc.c  */
-#line 124 "syntax_analyzer.y"
+#line 122 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" compound_statement : LCURL RCURL "<<endl<<endl;
 		outlog<<"{}"<<endl<<endl;
@@ -1685,7 +1684,7 @@ yyreduce:
 
   case 15:
 /* Line 1792 of yacc.c  */
-#line 133 "syntax_analyzer.y"
+#line 131 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" variable_decl : type_specifier declaration_list SEMICOLON "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+" "+(yyvsp[(2) - (3)])->getnameofsymbol()+";"<<endl<<endl;
@@ -1696,7 +1695,7 @@ yyreduce:
 
   case 16:
 /* Line 1792 of yacc.c  */
-#line 142 "syntax_analyzer.y"
+#line 140 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" type_specifier : INT "<<endl<<endl;
 		outlog<<"int"<<endl<<endl;
@@ -1707,7 +1706,7 @@ yyreduce:
 
   case 17:
 /* Line 1792 of yacc.c  */
-#line 149 "syntax_analyzer.y"
+#line 147 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" type_specifier : FLOAT "<<endl<<endl;
 		outlog<<"float"<<endl<<endl;
@@ -1718,7 +1717,7 @@ yyreduce:
 
   case 18:
 /* Line 1792 of yacc.c  */
-#line 156 "syntax_analyzer.y"
+#line 154 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" type_specifier : VOID "<<endl<<endl;
 		outlog<<"void"<<endl<<endl;
@@ -1729,7 +1728,7 @@ yyreduce:
 
   case 19:
 /* Line 1792 of yacc.c  */
-#line 163 "syntax_analyzer.y"
+#line 161 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" type_specifier : CHAR "<<endl<<endl;
 		outlog<<"char"<<endl<<endl;
@@ -1740,7 +1739,7 @@ yyreduce:
 
   case 20:
 /* Line 1792 of yacc.c  */
-#line 172 "syntax_analyzer.y"
+#line 170 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" declaration_list : declaration_list COMMA ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+","+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -1751,7 +1750,7 @@ yyreduce:
 
   case 21:
 /* Line 1792 of yacc.c  */
-#line 179 "syntax_analyzer.y"
+#line 177 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" declaration_list : declaration_list COMMA ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (6)])->getnameofsymbol()+","+(yyvsp[(3) - (6)])->getnameofsymbol()+"["+(yyvsp[(5) - (6)])->getnameofsymbol()+"]"<<endl<<endl;
@@ -1762,7 +1761,7 @@ yyreduce:
 
   case 22:
 /* Line 1792 of yacc.c  */
-#line 186 "syntax_analyzer.y"
+#line 184 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" declaration_list : ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1773,7 +1772,7 @@ yyreduce:
 
   case 23:
 /* Line 1792 of yacc.c  */
-#line 193 "syntax_analyzer.y"
+#line 191 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" declaration_list : ID LTHIRD CONST_INT RTHIRD "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->getnameofsymbol()+"["+(yyvsp[(3) - (4)])->getnameofsymbol()+"]"<<endl<<endl;
@@ -1784,7 +1783,7 @@ yyreduce:
 
   case 24:
 /* Line 1792 of yacc.c  */
-#line 202 "syntax_analyzer.y"
+#line 200 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statements : statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1795,7 +1794,7 @@ yyreduce:
 
   case 25:
 /* Line 1792 of yacc.c  */
-#line 209 "syntax_analyzer.y"
+#line 207 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statements : statements statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+"\n"+(yyvsp[(2) - (2)])->getnameofsymbol()<<endl<<endl;
@@ -1806,7 +1805,7 @@ yyreduce:
 
   case 26:
 /* Line 1792 of yacc.c  */
-#line 218 "syntax_analyzer.y"
+#line 216 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : variable_decl "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1817,7 +1816,7 @@ yyreduce:
 
   case 27:
 /* Line 1792 of yacc.c  */
-#line 225 "syntax_analyzer.y"
+#line 223 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : expression_statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1828,7 +1827,7 @@ yyreduce:
 
   case 28:
 /* Line 1792 of yacc.c  */
-#line 232 "syntax_analyzer.y"
+#line 230 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : compound_statement "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1839,7 +1838,7 @@ yyreduce:
 
   case 29:
 /* Line 1792 of yacc.c  */
-#line 239 "syntax_analyzer.y"
+#line 237 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : FOR LPAREN expression_statement expression_statement expression RPAREN statement "<<endl<<endl;
 		outlog<<"for("+(yyvsp[(3) - (7)])->getnameofsymbol()+(yyvsp[(4) - (7)])->getnameofsymbol()+(yyvsp[(5) - (7)])->getnameofsymbol()+")\n"+(yyvsp[(7) - (7)])->getnameofsymbol()<<endl<<endl;
@@ -1850,7 +1849,7 @@ yyreduce:
 
   case 30:
 /* Line 1792 of yacc.c  */
-#line 246 "syntax_analyzer.y"
+#line 244 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : IF LPAREN expression RPAREN statement "<<endl<<endl;
 		outlog<<"if("+(yyvsp[(3) - (5)])->getnameofsymbol()+")\n"+(yyvsp[(5) - (5)])->getnameofsymbol()<<endl<<endl;
@@ -1861,7 +1860,7 @@ yyreduce:
 
   case 31:
 /* Line 1792 of yacc.c  */
-#line 253 "syntax_analyzer.y"
+#line 251 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : IF LPAREN expression RPAREN statement ELSE statement "<<endl<<endl;
 		outlog<<"if("+(yyvsp[(3) - (7)])->getnameofsymbol()+")\n"+(yyvsp[(5) - (7)])->getnameofsymbol()+"\nelse\n"+(yyvsp[(7) - (7)])->getnameofsymbol()<<endl<<endl;
@@ -1872,7 +1871,7 @@ yyreduce:
 
   case 32:
 /* Line 1792 of yacc.c  */
-#line 260 "syntax_analyzer.y"
+#line 258 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : WHILE LPAREN expression RPAREN statement "<<endl<<endl;
 		outlog<<"while("+(yyvsp[(3) - (5)])->getnameofsymbol()+")\n"+(yyvsp[(5) - (5)])->getnameofsymbol()<<endl<<endl;
@@ -1883,7 +1882,7 @@ yyreduce:
 
   case 33:
 /* Line 1792 of yacc.c  */
-#line 267 "syntax_analyzer.y"
+#line 265 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : PRINTLN LPAREN ID RPAREN SEMICOLON "<<endl<<endl;
 		outlog<<"println("+(yyvsp[(3) - (5)])->getnameofsymbol()+");"<<endl<<endl;
@@ -1894,7 +1893,7 @@ yyreduce:
 
   case 34:
 /* Line 1792 of yacc.c  */
-#line 274 "syntax_analyzer.y"
+#line 272 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" statement : RETURN expression SEMICOLON "<<endl<<endl;
 		outlog<<"return "+(yyvsp[(2) - (3)])->getnameofsymbol()+";"<<endl<<endl;
@@ -1905,7 +1904,7 @@ yyreduce:
 
   case 35:
 /* Line 1792 of yacc.c  */
-#line 283 "syntax_analyzer.y"
+#line 281 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" expression_statement : SEMICOLON "<<endl<<endl;
 		outlog<<";"<<endl<<endl;
@@ -1916,7 +1915,7 @@ yyreduce:
 
   case 36:
 /* Line 1792 of yacc.c  */
-#line 290 "syntax_analyzer.y"
+#line 288 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" expression_statement : expression SEMICOLON "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+";"<<endl<<endl;
@@ -1927,7 +1926,7 @@ yyreduce:
 
   case 37:
 /* Line 1792 of yacc.c  */
-#line 299 "syntax_analyzer.y"
+#line 297 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" variable : ID "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1938,7 +1937,7 @@ yyreduce:
 
   case 38:
 /* Line 1792 of yacc.c  */
-#line 306 "syntax_analyzer.y"
+#line 304 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" variable : ID LTHIRD expression RTHIRD "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->getnameofsymbol()+"["+(yyvsp[(3) - (4)])->getnameofsymbol()+"]"<<endl<<endl;
@@ -1949,7 +1948,7 @@ yyreduce:
 
   case 39:
 /* Line 1792 of yacc.c  */
-#line 315 "syntax_analyzer.y"
+#line 313 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" expression : logic_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1960,7 +1959,7 @@ yyreduce:
 
   case 40:
 /* Line 1792 of yacc.c  */
-#line 322 "syntax_analyzer.y"
+#line 320 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" expression : variable ASSIGNOP logic_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+"="+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -1971,7 +1970,7 @@ yyreduce:
 
   case 41:
 /* Line 1792 of yacc.c  */
-#line 331 "syntax_analyzer.y"
+#line 329 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" logic_expression : rel_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -1982,7 +1981,7 @@ yyreduce:
 
   case 42:
 /* Line 1792 of yacc.c  */
-#line 338 "syntax_analyzer.y"
+#line 336 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" logic_expression : rel_expression LOGICOP rel_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+(yyvsp[(2) - (3)])->getnameofsymbol()+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -1993,7 +1992,7 @@ yyreduce:
 
   case 43:
 /* Line 1792 of yacc.c  */
-#line 347 "syntax_analyzer.y"
+#line 345 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" rel_expression : simple_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2004,7 +2003,7 @@ yyreduce:
 
   case 44:
 /* Line 1792 of yacc.c  */
-#line 354 "syntax_analyzer.y"
+#line 352 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" rel_expression : simple_expression RELOP simple_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+(yyvsp[(2) - (3)])->getnameofsymbol()+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -2015,7 +2014,7 @@ yyreduce:
 
   case 45:
 /* Line 1792 of yacc.c  */
-#line 363 "syntax_analyzer.y"
+#line 361 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" simple_expression : term "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2026,7 +2025,7 @@ yyreduce:
 
   case 46:
 /* Line 1792 of yacc.c  */
-#line 370 "syntax_analyzer.y"
+#line 368 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" simple_expression : simple_expression ADDOP term "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+(yyvsp[(2) - (3)])->getnameofsymbol()+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -2037,7 +2036,7 @@ yyreduce:
 
   case 47:
 /* Line 1792 of yacc.c  */
-#line 379 "syntax_analyzer.y"
+#line 377 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" term : unary_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2048,7 +2047,7 @@ yyreduce:
 
   case 48:
 /* Line 1792 of yacc.c  */
-#line 386 "syntax_analyzer.y"
+#line 384 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" term : term MULOP unary_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+(yyvsp[(2) - (3)])->getnameofsymbol()+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -2059,7 +2058,7 @@ yyreduce:
 
   case 49:
 /* Line 1792 of yacc.c  */
-#line 395 "syntax_analyzer.y"
+#line 393 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" unary_expression : ADDOP unary_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+(yyvsp[(2) - (2)])->getnameofsymbol()<<endl<<endl;
@@ -2070,7 +2069,7 @@ yyreduce:
 
   case 50:
 /* Line 1792 of yacc.c  */
-#line 402 "syntax_analyzer.y"
+#line 400 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" unary_expression : NOT unary_expression "<<endl<<endl;
 		outlog<<"!"+(yyvsp[(2) - (2)])->getnameofsymbol()<<endl<<endl;
@@ -2081,7 +2080,7 @@ yyreduce:
 
   case 51:
 /* Line 1792 of yacc.c  */
-#line 409 "syntax_analyzer.y"
+#line 407 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" unary_expression : factor_info "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2092,7 +2091,7 @@ yyreduce:
 
   case 52:
 /* Line 1792 of yacc.c  */
-#line 418 "syntax_analyzer.y"
+#line 416 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor_info : factor "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2103,7 +2102,7 @@ yyreduce:
 
   case 53:
 /* Line 1792 of yacc.c  */
-#line 427 "syntax_analyzer.y"
+#line 425 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : variable "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2114,7 +2113,7 @@ yyreduce:
 
   case 54:
 /* Line 1792 of yacc.c  */
-#line 434 "syntax_analyzer.y"
+#line 432 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : ID LPAREN argument_list RPAREN "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (4)])->getnameofsymbol()+"("+(yyvsp[(3) - (4)])->getnameofsymbol()+")"<<endl<<endl;
@@ -2125,7 +2124,7 @@ yyreduce:
 
   case 55:
 /* Line 1792 of yacc.c  */
-#line 441 "syntax_analyzer.y"
+#line 439 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : LPAREN expression RPAREN "<<endl<<endl;
 		outlog<<"("+(yyvsp[(2) - (3)])->getnameofsymbol()+")"<<endl<<endl;
@@ -2136,7 +2135,7 @@ yyreduce:
 
   case 56:
 /* Line 1792 of yacc.c  */
-#line 448 "syntax_analyzer.y"
+#line 446 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : CONST_INT "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2147,7 +2146,7 @@ yyreduce:
 
   case 57:
 /* Line 1792 of yacc.c  */
-#line 455 "syntax_analyzer.y"
+#line 453 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : CONST_FLOAT "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2158,7 +2157,7 @@ yyreduce:
 
   case 58:
 /* Line 1792 of yacc.c  */
-#line 462 "syntax_analyzer.y"
+#line 460 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : variable INCOP "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+"++"<<endl<<endl;
@@ -2169,7 +2168,7 @@ yyreduce:
 
   case 59:
 /* Line 1792 of yacc.c  */
-#line 469 "syntax_analyzer.y"
+#line 467 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" factor : variable DECOP "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (2)])->getnameofsymbol()+"--"<<endl<<endl;
@@ -2180,7 +2179,7 @@ yyreduce:
 
   case 60:
 /* Line 1792 of yacc.c  */
-#line 478 "syntax_analyzer.y"
+#line 476 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" argument_list : arguments "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2191,7 +2190,7 @@ yyreduce:
 
   case 61:
 /* Line 1792 of yacc.c  */
-#line 485 "syntax_analyzer.y"
+#line 483 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" argument_list : "<<endl<<endl;
 		outlog<<""<<endl<<endl;
@@ -2202,7 +2201,7 @@ yyreduce:
 
   case 62:
 /* Line 1792 of yacc.c  */
-#line 494 "syntax_analyzer.y"
+#line 492 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" arguments : arguments COMMA logic_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (3)])->getnameofsymbol()+","+(yyvsp[(3) - (3)])->getnameofsymbol()<<endl<<endl;
@@ -2213,7 +2212,7 @@ yyreduce:
 
   case 63:
 /* Line 1792 of yacc.c  */
-#line 501 "syntax_analyzer.y"
+#line 499 "syntax_analyzer.y"
     {
 		outlog<<"At line no: "<<line_num<<" arguments : logic_expression "<<endl<<endl;
 		outlog<<(yyvsp[(1) - (1)])->getnameofsymbol()<<endl<<endl;
@@ -2224,7 +2223,7 @@ yyreduce:
 
 
 /* Line 1792 of yacc.c  */
-#line 2228 "y.tab.c"
+#line 2227 "y.tab.c"
       default: break;
     }
   /* User semantic actions sometimes alter yychar, and that requires
@@ -2456,18 +2455,11 @@ yyreturn:
 
 
 /* Line 2055 of yacc.c  */
-#line 508 "syntax_analyzer.y"
+#line 506 "syntax_analyzer.y"
 
-
-void yyerror(char *s)
-{
-	cout << "Error at line " << line_num << ": " << s << endl;
-}
 
 int main(int c, char *v[])
 {
-	line_num = 1;
-	
 	if(c != 2) 
 	{
 		  	// check if filename given

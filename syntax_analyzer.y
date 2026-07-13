@@ -12,7 +12,7 @@ extern FILE *yyin;
 
 ofstream outlog;
 
-int line_num;
+int line_num = 1;
 void yyerror(char *s);
 
 // declare any other variables or functions needed here
@@ -20,7 +20,8 @@ void yyerror(char *s);
 %}
 
 %token IF WHILE FOR DO INT FLOAT CONTINUE ELSE BREAK CHAR DOUBLE CASE VOID SWITCH DEFAULT GOTO RETURN PRINTLN ADDOP MULOP INCOP DECOP RELOP ASSIGNOP LOGICOP NOT LPAREN RPAREN LCURL RCURL LTHIRD RTHIRD COMMA COLON SEMICOLON CONST_INT CONST_FLOAT ID
-
+%nonassoc LOWER_THAN_ELSE
+%nonassoc ELSE
 %%
 
 start : program
@@ -239,7 +240,7 @@ statement : variable_decl
 
 		$$ = new symbol_info("for("+$3->getnameofsymbol()+$4->getnameofsymbol()+$5->getnameofsymbol()+")\n"+$7->getnameofsymbol(), "statement");
 	}
-	| IF LPAREN expression RPAREN statement
+	| IF LPAREN expression RPAREN statement %prec LOWER_THAN_ELSE
 	{
 		outlog<<"At line no: "<<line_num<<" statement : IF LPAREN expression RPAREN statement "<<endl<<endl;
 		outlog<<"if("+$3->getnameofsymbol()+")\n"+$5->getnameofsymbol()<<endl<<endl;

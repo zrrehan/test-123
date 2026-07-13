@@ -83,7 +83,8 @@ extern int yydebug;
      SEMICOLON = 292,
      CONST_INT = 293,
      CONST_FLOAT = 294,
-     ID = 295
+     ID = 295,
+     LOWER_THAN_ELSE = 296
    };
 #endif
 /* Tokens.  */
@@ -125,6 +126,7 @@ extern int yydebug;
 #define CONST_INT 293
 #define CONST_FLOAT 294
 #define ID 295
+#define LOWER_THAN_ELSE 296
 
 
 
